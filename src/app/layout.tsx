@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | Adarsh Mishra',
   },
   description:
-    'Portfolio of Adarsh Jayprakash Mishra — QA Automation Tester (Selenium, Playwright, TestNG), Web3 QA, and Creator of SkillTa & CodeDropz.',
+    'Portfolio of Adarsh Jayprakash Mishra — QA Automation Tester (Selenium, Playwright, TestNG), Web3 QA, and Creator of MakeAPost, SkillTa & CodeDropz.',
   keywords: [
     'Adarsh Mishra',
     'Adarsh Jayprakash Mishra',
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     'Selenium WebDriver',
     'Web3 QA',
     'MetaMask Testing',
+    'MakeAPost',
     'CodeDropz',
     'SkillTa',
     'Mail-Karo',

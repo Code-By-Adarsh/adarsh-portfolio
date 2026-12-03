@@ -222,6 +222,26 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "makeapost",
+      title: "MakeAPost — Turn Raw Screenshots into Viral Social Posts in 10 Seconds",
+      category: "Full-Stack & Security",
+      tagline: "100% Client-Side Visual Canvas Editor + Multimodal Gemini AI Studio",
+      period: "Nov 2026 – Dec 2026",
+      description:
+        "MakeAPost eliminates switching between screenshot beautifiers, AI writing tabs, and social media composers. Paste any screenshot with Ctrl+V on the 70% Visual Canvas, frame and redact sensitive data locally, generate tailored X (Twitter), LinkedIn, and Reddit posts in the 30% AI Studio, and publish in 1 click.",
+      techStack: ["Next.js", "TypeScript", "Multimodal Gemini AI", "Visual Canvas Editor", "API & Security Testing", "Functional Testing"],
+      featured: true,
+      liveUrl: "https://makeapost.site",
+      githubUrl: "https://github.com/LeviHQ/MakeAPost",
+      metrics: ["100% Client-Side", "Zero Post Storage", "1-Click Publish"],
+      highlights: [
+        "70% Visual Canvas: Ctrl+V screenshot paste, framing, and local sensitive-data redaction",
+        "30% AI Studio: Multimodal Gemini AI generates tailored X, LinkedIn, and Reddit posts",
+        "Executed Functional, API, and Security Testing across canvas redaction and AI endpoints",
+        "Privacy-first architecture with client-side processing and zero post-history storage",
+      ],
+    },
+    {
       id: "codedropz",
       title: "CodeDropz — Secure, Zero-Login Ephemeral Code & File Sharing",
       category: "Full-Stack & Security",
