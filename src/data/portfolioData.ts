@@ -452,9 +452,9 @@ export const portfolioData = {
       platform: "DEV.to & Forem-Powered Communities",
       role: "Bug Reporter & Contributor",
       contributorHandle: "Code-By-Adarsh",
-      impact: "Fixed onboarding bio character counter usability bug across DEV.to and all Forem-powered platforms.",
+      impact: "Improved onboarding UX for thousands of incoming community members across DEV.to and Forem-powered platforms.",
       description:
-        "Detected and reported a live character counter UI bug (#25106) in the DEV.to onboarding flow where bio character counts remained stuck at 0/200 while typing on focus until blurred. Successfully reproduced, triaged, and verified the patch (#25107) merged into main by core maintainer and founder Ben Halpern.",
+        "Identified, documented, and reported a live UI state-synchronization defect (Issue #25106) in the DEV.to onboarding flow where bio character limits failed to update dynamically on input focus (stuck at 0/200 until blur). Collaborated with core platform maintainers to validate the issue, leading to PR #25107 being merged into main by Forem founder Ben Halpern.",
       issueNumber: "#25106",
       issueTitle: "Onboarding: Bio character counter doesn't update while the field is focused (shows 0/200 until blur)",
       issueUrl: "https://github.com/forem/forem/issues/25106",
