@@ -48,6 +48,43 @@ export interface Certification {
   buttonLabel?: string;
 }
 
+export interface OpenSourceTimelineStep {
+  date: string;
+  title: string;
+  badge: string;
+  status: 'reported' | 'triaged' | 'merged';
+  description: string;
+  link?: string;
+  linkLabel?: string;
+}
+
+export interface OpenSourceContribution {
+  id: string;
+  title: string;
+  repository: string;
+  platform: string;
+  role: string;
+  contributorHandle: string;
+  impact: string;
+  description: string;
+  issueNumber: string;
+  issueTitle: string;
+  issueUrl: string;
+  prNumber: string;
+  prTitle: string;
+  prUrl: string;
+  commitSha: string;
+  commitUrl: string;
+  mergedBy: string;
+  mergedAt: string;
+  checksSummary: string;
+  diffStats: string;
+  previewImage: string;
+  techStack: string[];
+  changedFiles: { path: string; changes: string }[];
+  timeline: OpenSourceTimelineStep[];
+}
+
 export const portfolioData = {
   personal: {
     name: "Adarsh Jayprakash Mishra",
@@ -406,6 +443,82 @@ export const portfolioData = {
       iconName: "Award",
     },
   ] as Certification[],
+
+  openSourceContributions: [
+    {
+      id: "forem-devto-25106",
+      title: "Open Source Contribution: Forem / DEV.to",
+      repository: "forem/forem",
+      platform: "DEV.to & Forem-Powered Communities",
+      role: "Bug Reporter & Contributor",
+      contributorHandle: "Code-By-Adarsh",
+      impact: "Fixed onboarding bio character counter usability bug across DEV.to and all Forem-powered platforms.",
+      description:
+        "Detected and reported a live character counter UI bug (#25106) in the DEV.to onboarding flow where bio character counts remained stuck at 0/200 while typing on focus until blurred. Successfully reproduced, triaged, and verified the patch (#25107) merged into main by core maintainer and founder Ben Halpern.",
+      issueNumber: "#25106",
+      issueTitle: "Onboarding: Bio character counter doesn't update while the field is focused (shows 0/200 until blur)",
+      issueUrl: "https://github.com/forem/forem/issues/25106",
+      prNumber: "#25107",
+      prTitle: "fix(onboarding): update Bio character counter live on input (#25106)",
+      prUrl: "https://github.com/forem/forem/pull/25107",
+      commitSha: "07e850a",
+      commitUrl: "https://github.com/forem/forem/commit/07e850a6127459cd02ed034d6372a2b57c4a899f",
+      mergedBy: "Ben Halpern (Co-Founder & CEO, DEV.to / Forem)",
+      mergedAt: "Dec 7, 2026",
+      checksSummary: "38 CI checks passed",
+      diffStats: "2 files changed (+21 / -3)",
+      previewImage: "/opensource/forem-contribution.jpg",
+      techStack: [
+        "Ruby on Rails",
+        "JavaScript (DOM input events)",
+        "Preact / JSX",
+        "Jest Unit Tests",
+        "GitHub Workflows",
+      ],
+      changedFiles: [
+        {
+          path: "app/javascript/onboarding/components/ProfileForm/TextArea.jsx",
+          changes: "+2 / -2",
+        },
+        {
+          path: "app/javascript/onboarding/components/__tests__/ProfileForm.test.jsx",
+          changes: "+19 / -1",
+        },
+      ],
+      timeline: [
+        {
+          date: "Dec 4, 2026 • 07:03 UTC",
+          title: "Bug Discovered & Issue #25106 Reported",
+          badge: "Reported",
+          status: "reported",
+          description:
+            "Identified during live DEV.to user onboarding ('Build your profile') that the bio counter stayed stuck at 0/200 while focused and only updated on blur. Documented reproduction steps and browser behavior as @Code-By-Adarsh.",
+          link: "https://github.com/forem/forem/issues/25106",
+          linkLabel: "View Issue #25106",
+        },
+        {
+          date: "Dec 4, 2026 • 12:04 UTC",
+          title: "Reproduced, Triaged & Patch PR #25107 Opened",
+          badge: "Patch Created",
+          status: "triaged",
+          description:
+            "Issue was reproduced and triaged within 5 hours. Forem founder Ben Halpern opened PR #25107 updating live DOM input event handling in TextArea.jsx and adding automated unit test coverage in ProfileForm.test.jsx.",
+          link: "https://github.com/forem/forem/pull/25107",
+          linkLabel: "Inspect PR #25107",
+        },
+        {
+          date: "Dec 7, 2026 • 18:45 UTC",
+          title: "38 CI Checks Passed & Merged into Main",
+          badge: "Merged",
+          status: "merged",
+          description:
+            "Verified the fix across CI workflows (38 checks passed) and merged via commit 07e850a into main by Ben Halpern, auto-closing #25106 and shipping live counter updates to DEV.to and Forem communities.",
+          link: "https://github.com/forem/forem/commit/07e850a6127459cd02ed034d6372a2b57c4a899f",
+          linkLabel: "Commit 07e850a",
+        },
+      ],
+    },
+  ] as OpenSourceContribution[],
 
   articles: [
     {
