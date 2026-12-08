@@ -44,7 +44,6 @@ export default function Contact() {
     setErrorMessage('');
 
     try {
-      // Submits directly to your email via FormSubmit AJAX API
       const response = await fetch(`https://formsubmit.co/ajax/${personal.email}`, {
         method: 'POST',
         headers: {
@@ -71,7 +70,6 @@ export default function Contact() {
       }
     } catch (err) {
       console.error('Contact form submission error:', err);
-      // Fallback: If network or adblocker blocks FormSubmit, give option to open mailto
       setErrorMessage(
         'Email service is temporarily busy. You can click "Open Email Client" below to send directly!'
       );
@@ -87,34 +85,34 @@ export default function Contact() {
   )}`;
 
   return (
-    <section id="contact" className="py-24 bg-slate-950/60 relative">
+    <section id="contact" className="py-16 sm:py-24 bg-slate-950/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-950/40 px-3 py-1 rounded-full border border-cyan-800/40 mb-3">
             <Mail className="w-3.5 h-3.5" />
             <span>Direct Outreach</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Let&apos;s Build &amp; Test Together
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg mt-3">
+          <p className="text-slate-400 text-sm sm:text-lg mt-3">
             Looking for a QA Automation Engineer, Web3 tester, or full-stack collaborator? Send a message directly to my inbox or reach out through my socials.
           </p>
         </div>
 
         {/* 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           
           {/* Left Column: Direct Info & Social Cards */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-6">
             
             {/* Email Card */}
-            <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/40 transition-all shadow-xl space-y-2">
-              <div className="flex items-center justify-between">
+            <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/40 transition-all shadow-xl space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                  <Mail className="w-4 h-4" /> Email Address
+                  <Mail className="w-4 h-4 shrink-0" /> Email Address
                 </span>
                 <button
                   onClick={copyEmail}
@@ -135,31 +133,31 @@ export default function Contact() {
               </div>
               <a
                 href={`mailto:${personal.email}`}
-                className="text-base sm:text-lg font-bold text-white hover:text-cyan-300 transition-colors block break-all"
+                className="text-sm sm:text-lg font-bold text-white hover:text-cyan-300 transition-colors block break-all"
               >
                 {personal.email}
               </a>
             </div>
 
             {/* Phone Card */}
-            <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/40 transition-all shadow-xl space-y-2">
+            <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 hover:border-cyan-500/40 transition-all shadow-xl space-y-2">
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                <Phone className="w-4 h-4" /> Phone / WhatsApp
+                <Phone className="w-4 h-4 shrink-0" /> Phone / WhatsApp
               </span>
               <a
                 href={`tel:${personal.phone}`}
-                className="text-base sm:text-lg font-bold text-white hover:text-cyan-300 transition-colors block"
+                className="text-sm sm:text-lg font-bold text-white hover:text-cyan-300 transition-colors block"
               >
                 {personal.phone}
               </a>
             </div>
 
             {/* Location Card */}
-            <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 transition-all shadow-xl space-y-2">
+            <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 transition-all shadow-xl space-y-2">
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-2">
-                <MapPin className="w-4 h-4" /> Location
+                <MapPin className="w-4 h-4 shrink-0" /> Location
               </span>
-              <div className="text-base font-semibold text-white">
+              <div className="text-sm sm:text-base font-semibold text-white">
                 {personal.location}
               </div>
               <div className="text-xs text-slate-400">
@@ -168,18 +166,18 @@ export default function Contact() {
             </div>
 
             {/* Social Connect Icons */}
-            <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 space-y-4">
+            <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 space-y-4">
               <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">
                 Connect Across The Web
               </span>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
                 <a
                   href={personal.socials.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:text-white transition-all"
                 >
-                  <Linkedin className="w-4 h-4 text-[#0a66c2]" />
+                  <Linkedin className="w-4 h-4 text-[#0a66c2] shrink-0" />
                   <span>LinkedIn</span>
                 </a>
 
@@ -189,7 +187,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:text-white transition-all"
                 >
-                  <Github className="w-4 h-4 text-white" />
+                  <Github className="w-4 h-4 text-white shrink-0" />
                   <span>GitHub</span>
                 </a>
 
@@ -199,7 +197,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:text-white transition-all"
                 >
-                  <Twitter className="w-4 h-4 text-cyan-400" />
+                  <Twitter className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Twitter / X</span>
                 </a>
 
@@ -209,7 +207,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:text-white transition-all"
                 >
-                  <Globe className="w-4 h-4 text-indigo-400" />
+                  <Globe className="w-4 h-4 text-indigo-400 shrink-0" />
                   <span>SkillTa Tech</span>
                 </a>
               </div>
@@ -218,28 +216,28 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Interactive Direct Email Form */}
-          <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl bg-slate-900/40 border border-slate-800/80 shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xl font-bold text-white">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-slate-900/40 border border-slate-800/80 shadow-2xl backdrop-blur-md">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 className="text-lg sm:text-xl font-bold text-white">
                   Send a Direct Message
                 </h3>
-                <span className="text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-full border border-cyan-800/40">
+                <span className="text-[11px] font-mono text-cyan-400 bg-cyan-950/60 px-2.5 py-0.5 rounded-full border border-cyan-800/40 shrink-0">
                   Direct to Inbox
                 </span>
               </div>
-              <p className="text-slate-400 text-sm mb-6">
-                Messages sent here go straight to <span className="text-cyan-300 font-medium">{personal.email}</span>.
+              <p className="text-slate-400 text-xs sm:text-sm mb-6 break-words">
+                Messages sent here go straight to <span className="text-cyan-300 font-medium break-all">{personal.email}</span>.
               </p>
 
               {formSubmitted ? (
-                <div className="p-8 rounded-2xl bg-emerald-950/40 border border-emerald-800/50 text-center space-y-3 animate-in fade-in zoom-in-95 duration-300">
+                <div className="p-6 sm:p-8 rounded-2xl bg-emerald-950/40 border border-emerald-800/50 text-center space-y-3 animate-in fade-in zoom-in-95 duration-300">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-white">Thank you! Message Sent Successfully!</h4>
-                  <p className="text-sm text-slate-300">
-                    Your message was delivered directly to Adarsh&apos;s email inbox. He will get back to you at <span className="text-cyan-300">{formData.email}</span> shortly.
+                  <h4 className="text-base sm:text-lg font-bold text-white">Thank you! Message Sent Successfully!</h4>
+                  <p className="text-xs sm:text-sm text-slate-300 break-words">
+                    Your message was delivered directly to Adarsh&apos;s email inbox. He will get back to you at <span className="text-cyan-300 break-all">{formData.email}</span> shortly.
                   </p>
                   <button
                     onClick={() => {
