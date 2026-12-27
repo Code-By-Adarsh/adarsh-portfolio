@@ -450,7 +450,7 @@ export const portfolioData = {
     {
       name: "Bharatiya Antariksh Hackathon 2026",
       issuer: "ISRO (Indian Space Research Organisation)",
-      date: "2026",
+      date: "Aug 2026",
       badgeText: "Certificate ID: 2026H2S06BAH-P09503",
       skills: ["Idea Submission", "Technical Innovation", "Hackathon"],
       certificateUrl: "/certificates/ISRO_Bharatiya_Antariksh_Hackathon_2026.pdf",
