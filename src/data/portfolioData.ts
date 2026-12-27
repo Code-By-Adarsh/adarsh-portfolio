@@ -41,6 +41,7 @@ export interface Certification {
   badgeText?: string;
   skills: string[];
   link?: string;
+  verifyUrl?: string;
   iconName: string;
   certificateUrl?: string;
   downloadName?: string;
@@ -396,6 +397,19 @@ export const portfolioData = {
   ],
 
   certifications: [
+    {
+      name: "Claude 101 — Course Completion Badge",
+      issuer: "Claude Academy (Anthropic)",
+      date: "Dec 2026",
+      badgeText: "ID: 36d7ecd34c4f3611417341867f867019",
+      skills: ["Claude AI", "Prompt Engineering", "AI Workflows"],
+      certificateUrl: "/certificates/Claude_101_Completion_Badge.pdf",
+      downloadName: "Claude_101_Course_Completion_Badge.pdf",
+      buttonLabel: "Download Badge (PDF)",
+      verifyUrl: "https://academy.claude.com/verify/36d7ecd34c4f3611417341867f867019",
+      link: "https://academy.claude.com/verify/36d7ecd34c4f3611417341867f867019",
+      iconName: "Sparkles",
+    },
     {
       name: "Postman API Fundamentals Student Expert",
       issuer: "Postman",

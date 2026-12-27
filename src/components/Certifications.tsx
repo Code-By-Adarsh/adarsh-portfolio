@@ -10,6 +10,7 @@ import {
   GraduationCap, 
   BookOpen, 
   Download,
+  ExternalLink,
 } from 'lucide-react';
 
 const certIcons: Record<string, any> = {
@@ -41,7 +42,7 @@ export default function Certifications() {
         </div>
 
         {/* Certifications Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-16">
           {certifications.map((cert, idx) => {
             const Icon = certIcons[cert.iconName] || Award;
             return (
@@ -98,19 +99,32 @@ export default function Certifications() {
                     ))}
                   </div>
 
-                  {/* Download Certificate / Badge Button */}
-                  {cert.certificateUrl && (
-                    <a
-                      href={cert.certificateUrl}
-                      download={cert.downloadName || `${cert.name}.pdf`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-cyan-950/60 border border-slate-700/80 hover:border-cyan-500/60 text-xs font-semibold text-slate-200 hover:text-cyan-300 transition-all flex items-center justify-center gap-1.5 shadow-sm group/btn"
-                    >
-                      <Download className="w-3.5 h-3.5 text-cyan-400 group-hover/btn:-translate-y-0.5 transition-transform shrink-0" />
-                      <span className="truncate">{cert.buttonLabel || 'Download Certificate'}</span>
-                    </a>
-                  )}
+                  {/* Download & Verify Buttons */}
+                  <div className="flex flex-col gap-2">
+                    {cert.certificateUrl && (
+                      <a
+                        href={cert.certificateUrl}
+                        download={cert.downloadName || `${cert.name}.pdf`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-cyan-950/60 border border-slate-700/80 hover:border-cyan-500/60 text-xs font-semibold text-slate-200 hover:text-cyan-300 transition-all flex items-center justify-center gap-1.5 shadow-sm group/btn"
+                      >
+                        <Download className="w-3.5 h-3.5 text-cyan-400 group-hover/btn:-translate-y-0.5 transition-transform shrink-0" />
+                        <span className="truncate">{cert.buttonLabel || 'Download Certificate'}</span>
+                      </a>
+                    )}
+                    {cert.verifyUrl && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400/60 text-xs font-semibold text-cyan-300 transition-all flex items-center justify-center gap-1.5"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span>Verify Credential</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             );
