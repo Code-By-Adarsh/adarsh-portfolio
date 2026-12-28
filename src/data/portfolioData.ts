@@ -270,7 +270,6 @@ export const portfolioData = {
       techStack: ["Next.js", "TypeScript", "Multimodal Gemini AI", "Visual Canvas Editor", "API & Security Testing", "Functional Testing"],
       featured: true,
       liveUrl: "https://makeapost.site",
-      githubUrl: "https://github.com/LeviHQ/MakeAPost",
       metrics: ["100% Client-Side", "Zero Post Storage", "1-Click Publish"],
       highlights: [
         "70% Visual Canvas: Ctrl+V screenshot paste, framing, and local sensitive-data redaction",
@@ -290,7 +289,6 @@ export const portfolioData = {
       techStack: ["Playwright", "TypeScript", "BVA / EP", "Security Testing", "RLS/RPC Policies", "Next.js"],
       featured: true,
       liveUrl: "https://codedropz.vercel.app/",
-      githubUrl: "https://github.com/LeviHQ/codedropz",
       metrics: ["BVA (10m–30d, 1–999 views)", "Zero Data Leakage", "Full Playwright Suite"],
       highlights: [
         "Applied BVA and Equivalence Partitioning to expiry timeouts (10m–30d) and view limits (1–999)",
@@ -310,7 +308,6 @@ export const portfolioData = {
       techStack: ["Vitest", "Chrome DevTools", "PageSpeed", "Google Auth QA", "Iframe Sandboxing", "Next.js"],
       featured: true,
       liveUrl: "https://www.skillta.tech",
-      githubUrl: "https://github.com/LeviHQ/skillta",
       metrics: ["100 SEO & 100 Accessibility", "96 Performance", "870+ Topics Validated"],
       highlights: [
         "Led QA, end-to-end testing, and performance optimization across 60 disciplines and 290 roadmap phases",
